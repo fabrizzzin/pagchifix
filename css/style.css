@@ -1,0 +1,323 @@
+/* Reset y estilos base */
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background: #fef9f9;
+    color: #333;
+}
+
+/* LOGO ANIMADO */
+.logo-animado {
+    width: 130px;
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    animation: moverLogo 3s ease-in-out infinite alternate;
+    z-index: 1000;
+}
+.logo-animado img {
+    width: 100%;
+}
+
+@keyframes moverLogo {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(50px); }
+}
+
+/* Header */
+header {
+    text-align: center;
+    padding: 30px;
+    background: #f9dcdc;
+}
+
+.titulo {
+    font-size: 40px;
+    color: #b34a4a;
+    animation: crecerColor 1s ease-in-out forwards;
+}
+
+.subtitulo {
+    font-size: 20px;
+    color: #4a7ab3;
+    margin-top: 10px;
+    animation: aparecer 1.5s ease-in-out forwards;
+}
+
+/* Animaciones títulos */
+@keyframes crecerColor {
+    from { transform: scale(0.8); color: #f08080; }
+    to { transform: scale(1); color: #b34a4a; }
+}
+
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(20px);}
+    to { opacity: 1; transform: translateY(0);}
+}
+
+/* Banner animado #1 */
+.banner {
+    width: 100%;
+    padding: 30px;
+    text-align: center;
+    font-size: 20px;
+    color: brown;
+    background-color: white;
+    animation-name: animarbanner;
+    animation-duration: 3s;
+    animation-delay: 2s;
+    animation-iteration-count: 5;
+    animation-direction: alternate;
+}
+
+@keyframes animarbanner {
+    0% {
+        background-color: yellow;
+        transform: scale(1);
+        letter-spacing: normal;
+    }
+    100% {
+        background-color: rgb(25, 8, 117);
+        transform: scale(1.1);
+        letter-spacing: 5px;
+    }
+}
+
+/* Banner animado #2 */
+.banner-movible {
+    width: 100%;
+    background: #ffcc00;
+    padding: 20px;
+    font-size: 24px;
+    text-align: center;
+    animation: moverBanner 3s ease-out forwards;
+    margin-top: 20px;
+}
+
+@keyframes moverBanner {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(0); }
+}
+
+/* Menu */
+.menu {
+    width: 200px;
+    margin: 20px auto;
+    text-align: center;
+}
+
+.menu-btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #add8e6;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.menu-btn:hover {
+    background: #87cefa;
+}
+
+.submenu {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease;
+}
+
+.menu:hover .submenu {
+    max-height: 200px;
+}
+
+.submenu a {
+    display: block;
+    margin: 5px 0;
+    text-decoration: none;
+    color: #4a7ab3;
+}
+
+/* Productos */
+.contenedor {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin: 40px 0;
+}
+
+.seccion-titulo {
+    text-align: center;
+    font-size: 28px;
+    color: #b34a4a;
+    margin-bottom: 30px;
+    animation: aparecer 1s ease forwards;
+}
+
+.tarjeta {
+    background: #f0f8ff;
+    border-radius: 12px;
+    padding: 15px;
+    width: 250px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.tarjeta img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.boton {
+    padding: 10px 20px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 5px;
+    background: #b34a4a;
+    color: #fff;
+    cursor: pointer;
+    transition: transform 0.3s, background 0.3s;
+}
+
+.boton:hover {
+    transform: scale(1.05);
+    background: #f08080;
+}
+
+/* Empleados */
+.empleados {
+    padding: 30px 0;
+    background: #e6f0fa;
+}
+
+.contenedor-empleados {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.tarjeta-empleado {
+    background: #fff;
+    padding: 15px;
+    width: 200px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    transition: transform 0.3s;
+    opacity: 0;
+    animation: aparecerTarjeta 2s forwards;
+}
+
+.contenedor-empleados .tarjeta-empleado:nth-child(1) { animation-delay: 0.3s; }
+.contenedor-empleados .tarjeta-empleado:nth-child(2) { animation-delay: 0.6s; }
+.contenedor-empleados .tarjeta-empleado:nth-child(3) { animation-delay: 0.9s; }
+
+.tarjeta-empleado:hover {
+    transform: scale(1.05);
+}
+
+@keyframes aparecerTarjeta {
+    from { opacity: 0; transform: translateY(30px);}
+    to { opacity: 1; transform: translateY(0);}
+}
+
+/* CAJAS ANIMADAS (tu animación enviada) */
+.animacion-cajas {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin: 60px 0;
+}
+
+.box-animada {
+    width: 80px;
+    height: 80px;
+    background: #2196F3;
+    border-radius: 10px;
+    opacity: 0;
+    animation: aparecer2 0.5s ease forwards,
+               girar2 1s ease forwards,
+               cambiarColor2 1s ease forwards;
+}
+
+.box-animada:nth-child(1) {
+    animation-delay: 0s, 0.5s, 1.5s;
+}
+
+.box-animada:nth-child(2) {
+    animation-delay: 0.5s, 1s, 2s;
+}
+
+.box-animada:nth-child(3) {
+    animation-delay: 1s, 1.5s, 2.5s;
+}
+
+.box-animada:nth-child(4) {
+    animation-delay: 1.5s, 2s, 3s;
+}
+
+@keyframes aparecer2 {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes girar2 {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes cambiarColor2 {
+    from { background: #2196F3; }
+    to { background: #ff5722; }
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    background: #f9dcdc;
+    padding: 20px;
+    margin-top: 50px;
+    color: #333;
+}
+
+/* Animaciones decorativas antiguas */
+.caja-animada {
+    width: 50px;
+    height: 50px;
+    background: #87cefa;
+    position: absolute;
+    top: 50%;
+    left: 10%;
+    animation: moverYcolor 4s linear infinite;
+}
+
+@keyframes moverYcolor {
+    0% { top: 50%; left: 10%; background-color: #87cefa; transform: scale(1);}
+    25% { top: 30%; left: 40%; background-color: #add8e6; transform: scale(0.8);}
+    50% { top: 70%; left: 70%; background-color: #b4e0f0; transform: scale(0.6);}
+    75% { top: 60%; left: 50%; background-color: #87cefa; transform: scale(0.8);}
+    100% { top: 50%; left: 10%; background-color: #add8e6; transform: scale(1);}
+}
+
+.circulo-animado {
+    width: 60px;
+    height: 60px;
+    background-color: #f08080;
+    border-radius: 50%;
+    position: absolute;
+    top: 20%;
+    right: 10%;
+    animation: creceColorear 3s ease-in-out infinite;
+}
+
+@keyframes creceColorear {
+    0% { background: #f08080; transform: scale(1);}
+    50% { background: #ffb0b0; transform: scale(1.3);}
+    100% { background: #f08080; transform: scale(1);}
+}
